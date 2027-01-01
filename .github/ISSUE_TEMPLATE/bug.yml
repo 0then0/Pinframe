@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible game, catalog or deployment issue
+title: "Bug: "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include the city, mode and difficulty or the failing Compose command. Remove keys, player URLs and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Revision, browser, OS and viewport or Docker version
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted logs, public photo source or screenshots
+      description: Use private reporting for vulnerabilities and privacy complaints.

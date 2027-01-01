@@ -1,0 +1,43 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+      args:
+        POSTGRES_VERSION: ${POSTGRES_VERSION:-17}
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_DB: pinframe
+      POSTGRES_USER: pinframe
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pinframe -d pinframe"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build:
+      context: .
+      target: production
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.13}
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+volumes:
+  database:
+  media:

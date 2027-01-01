@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement for players or self-hosters
+title: "Feature: "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: How would it work?
+      description: Include the relevant game mode, keyboard or touch interaction, or catalog workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: costs
+    attributes:
+      label: Hosting, data rights and accessibility considerations
