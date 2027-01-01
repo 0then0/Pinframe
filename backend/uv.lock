@@ -525,7 +525,7 @@ requires-dist = [
     { name = "drf-spectacular", specifier = ">=0.29,<1" },
     { name = "gunicorn", specifier = ">=23,<27" },
     { name = "pillow", specifier = ">=13.0.0,<14" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11,<4" },
     { name = "whitenoise", specifier = ">=6.9,<7" },
 ]
 
