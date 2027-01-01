@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.svg text
+backend/data/russia.csv linguist-vendored
+backend/data/demo.json linguist-vendored
